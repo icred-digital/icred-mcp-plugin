@@ -12,7 +12,8 @@ denies credit.
 Twelve tools, all aggregates — counts, sums, rates, averages — plus labels such as bank trading
 name, partner name and manager name. No tool returns personal data of a borrower. Pick the tool
 from `references/tools.md`, which also carries each tool's period argument, its date axis and its
-filters.
+filters. When the words in an answer need meaning — what a status label is, what a metric
+measures, what a filter token selects — read `references/domain.md`.
 
 ## Every answer declares what it covered. Read that first
 
@@ -73,6 +74,7 @@ retrying for a rate limit, narrowing the question for a cap, explaining scope fo
 | assuming a listed tool will answer | the refusal only arrives on the call |
 | dividing two numbers from different date axes | check `coverage.period.axes` first; if they differ, say so |
 | inventing a uuid for a filter | use only uuids the user supplied |
+| reading "Retida" as the same outcome in attack and in defense | opposite outcomes — see `references/domain.md` |
 
 ## Red flags — stop
 
