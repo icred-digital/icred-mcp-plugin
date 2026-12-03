@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "icred": {
+      "type": "http",
+      "url": "https://mcp.icred.app/mcp"
+    }
+  }
+}

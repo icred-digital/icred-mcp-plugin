@@ -1,0 +1,111 @@
+# The twelve iCred tools
+
+These twelve are everything the connector serves. There is no individual-record lookup and no
+customer-level data. If a question needs a tool that is not here, say so instead of improvising
+with a tool that answers something else.
+
+Every tool requires a period, and the period argument is not always called the same thing. Both
+dates are ISO (`uuuu-MM-dd`) and both days are inclusive. Every other filter is optional.
+
+`uuid` filters take lowercase uuids, up to 200 values. The connector has no tool that lists those
+uuids, so use a uuid filter only when the user supplies the uuid.
+
+## Customer success
+
+| Tool | Answers | Period argument | Date the period filters |
+|---|---|---|---|
+| `customer_success_period_summary` | users created, assignments created, users blocked, assignments ended | `period_start` / `period_end` | one date per counter: user creation date for `createdUsers`, assignment start date for `createdAssignments`, assignment end date for `blockedUsers` and `endedAssignments` |
+
+`blockedUsers` counts distinct users whose assignment ended in the period. It is not a block date,
+and the answer does not contain the current number of active users.
+
+## Quality
+
+| Tool | Answers | Period argument | Date the period filters |
+|---|---|---|---|
+| `quality_network` | active partners, partners above the threshold, referred penetration rate, active sellers, sellers above the threshold | `period_start` / `period_end` | proposal disbursement date |
+| `quality_production` | by product (INSS, FGTS, CLT): average ticket, insurance premium, premium count, insurance penetration rate, breakdown by operation type | `period_start` / `period_end` | proposal disbursement date |
+| `quality_portability_defense` | defense effectiveness rate and evasion rate | `period_start` / `period_end` | date of the portability request against iCred |
+| `quality_operational_indicators` | average approval time and average pending resolution time in minutes, pending rate, approval rate, cancellation and return rate | `period_start` / `period_end` | two dates: disbursement date for `time` and the pending rates, proposal creation date for the approval rates and `cancellationAndReturnRate` |
+
+Both quality tools that count proposals count only proposals in status finished or settled, by
+disbursement date: a proposal created inside the period and not yet disbursed is not in the number.
+Proposal creation date is not filterable in `quality_network` and `quality_production`.
+
+The insurance fields of CLT are always null in `quality_production`. Its
+`insurancePenetrationRate` is weighted by loan amount, not by number of proposals.
+
+In `quality_operational_indicators`, `cancellationAndReturnRate` is one number for every product
+together, unlike every other rate there, and its two sides are different sets.
+
+## Portability defense
+
+Defense is another institution trying to take a contract away from iCred.
+
+| Tool | Answers | Period argument | Date the period filters |
+|---|---|---|---|
+| `portability_defense_by_status` | quantity by current status, as label and quantity | `request_period_start` / `request_period_end` | date of the portability request against iCred |
+| `portability_defense_by_bank` | by requesting bank: trading name, total value, quantity, monthly average rate | `request_period_start` / `request_period_end` | date of the portability request against iCred |
+
+Both take the same optional filters: `limit_date_start` / `limit_date_end`, `status_uuids`,
+`bank_uuids`, `partner_uuids`, `seller_uuids`, `species` (`LOAS`, `OTHERS`) and
+`retention_efforts` (`WITH_EFFORT`, `WITHOUT_EFFORT`).
+
+What neither of them says:
+
+- the status is the current one, not the status the request had inside the period;
+- a request made before the period and answered or settled inside it is not counted;
+- response date and retention date are not filterable;
+- `totalValue` in `portability_defense_by_bank` is the due balance of the requested contracts, not
+  an amount settled, and the bank is the one requesting the portability;
+- `portability_defense_by_status` carries no value at all — for values use
+  `portability_defense_by_bank`.
+
+## Portability attack
+
+Attack is iCred going after contracts held by other institutions.
+
+| Tool | Answers |
+|---|---|
+| `portability_attack_summary` | typed count, typed balance, typed change, balance return rate, balance accuracy |
+| `portability_attack_funnel` | by bank, quantity and value at each stage: total, signed, number generated, responded, balance informed, settled |
+| `portability_attack_by_attack_status` | by attack status: label, category, quantity, loan amount, loan share |
+| `portability_attack_bank_flows` | origin bank, purchaser bank, quantity, plus average installment amount and count per purchaser |
+| `portability_attack_distribution` | by proposal status, by state and by partner: label, quantity, loan amount, loan share |
+
+All five take `creation_period_start` / `creation_period_end`, and the period filters by the date
+the attack was created in iCred. Optional filters: `limit_date_start` / `limit_date_end`,
+`settlement_date_start` / `settlement_date_end`, `response_date_start` / `response_date_end`,
+`attack_status_uuids`, `proposal_status_uuids`, `partner_uuids`, `state_uuids`, `bank_uuids`,
+`signature` (`SIGNED`, `UNSIGNED`), `margin` (`POSITIVE`, `NEGATIVE`) and `balance_returned`
+(`RETURNED`, `PENDING`). `portability_attack_summary` also takes `refin_status_uuids`.
+
+What none of them says:
+
+- the limit, settlement and response date filters only narrow the attacks created in the period.
+  They never reach an attack created outside it, so a settlement-date filter does not answer
+  "what settled in December" — it answers "of the attacks created in the period, which settled in
+  December";
+- request date and decision date of the attack are not filterable;
+- the population excludes internal partners;
+- in `portability_attack_funnel`, a stage means the attack has reached it by now, not that it
+  reached it inside the period;
+- in `portability_attack_by_attack_status` and `portability_attack_distribution`, the status is the
+  current one.
+
+## Reading the question into a tool
+
+| The user asks about | Tool |
+|---|---|
+| average ticket, insurance, production by product | `quality_production` |
+| active partners or sellers, referred penetration | `quality_network` |
+| approval time, pending time, approval or cancellation rate | `quality_operational_indicators` |
+| how well defense is working, evasion | `quality_portability_defense` |
+| how many portability requests arrived, and in which status | `portability_defense_by_status` |
+| how much value other banks asked to take, and which banks | `portability_defense_by_bank` |
+| users and assignments created, blocked or ended | `customer_success_period_summary` |
+| attack result in one block | `portability_attack_summary` |
+| where attacks stop | `portability_attack_funnel` |
+| attacks by status | `portability_attack_by_attack_status` |
+| which bank attacks reach, from which bank | `portability_attack_bank_flows` |
+| attacks by state, partner or proposal status | `portability_attack_distribution` |

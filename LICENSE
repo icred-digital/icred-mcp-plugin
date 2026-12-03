@@ -1,0 +1,55 @@
+iCred Dashboards Plugin — Proprietary License
+Copyright (c) 2026 iCred Solucoes Financeiras Ltda. All rights reserved.
+
+1. Ownership
+   This plugin and everything in this repository — including its skills,
+   documentation, configuration and images — are the property of iCred
+   Solucoes Financeiras Ltda ("iCred") and are protected by copyright.
+
+2. Permitted use
+   iCred grants you a personal, non-exclusive, non-transferable, revocable
+   permission to install this plugin and use it to access the iCred MCP
+   connector with an iCred account you are authorised to use. No other right
+   is granted.
+
+3. Restrictions
+   Without iCred's prior written permission, you may not:
+   a) copy, redistribute, publish, sublicense, sell or rent this plugin or any
+      part of it;
+   b) modify it or create derivative works from it;
+   c) use it to build or promote a competing product or service;
+   d) remove or alter any copyright, trademark or attribution notice.
+
+3.1 Interoperability and other legal rights
+   Nothing in this license restricts any use that applicable law grants you
+   and that may not be waived by contract.
+
+4. Trademarks
+   "iCred", the iCred logo and the other iCred brand assets in this repository
+   are trademarks of iCred. This license grants no right to use them, and the
+   permission in clause 2 does not include any trademark licence.
+
+5. Service access
+   This plugin does not grant access to iCred data. Access to the iCred MCP
+   connector depends on an iCred account, is authenticated separately, and is
+   governed by the agreements that apply to that account.
+
+6. No warranty
+   THIS PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+7. Limitation of liability
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, ICRED SHALL NOT BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THIS
+   PLUGIN OR ITS USE.
+
+8. Termination
+   This permission ends automatically if you breach any of its terms, and may
+   be revoked by iCred at any time. On termination you must stop using the
+   plugin and delete your copies.
+
+9. Governing law
+   This license is governed by the laws of the Federative Republic of Brazil.
+
+Contact: suporte@icred.digital
