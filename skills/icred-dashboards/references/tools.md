@@ -1,14 +1,23 @@
-# The twelve iCred tools
+# The fourteen iCred tools
 
-These twelve are everything the connector serves. There is no individual-record lookup and no
-customer-level data. If a question needs a tool that is not here, say so instead of improvising
-with a tool that answers something else.
+These fourteen are everything the connector serves, in two families that behave differently:
 
-Every tool requires a period, and the period argument is not always called the same thing. Both
-dates are ISO (`uuuu-MM-dd`) and both days are inclusive. Every other filter is optional.
+- **twelve dashboards** — aggregates over a period: counts, sums, rates, averages, plus labels such
+  as bank trading name, partner name and manager name. No person's data in them.
+- **two listings** — rows about **one person's proposals**, selected by a key instead of a period.
+  They carry personal data, masked. The rules for those are in their own section below, and the
+  masking rule in `SKILL.md` applies to every answer they give.
 
-`uuid` filters take lowercase uuids, up to 200 values. The connector has no tool that lists those
-uuids, so use a uuid filter only when the user supplies the uuid.
+If a question needs a tool that is not here, say so instead of improvising with a tool that answers
+something else.
+
+**The dashboards all require a period**, and the period argument is not always called the same
+thing. Both dates are ISO (`uuuu-MM-dd`) and both days are inclusive. Every other dashboard filter
+is optional. **The listings have no period at all** — their required argument is the key that
+selects the answer, and their answers carry no `period` block inside `coverage`.
+
+`uuid` filters take lowercase uuids, up to 200 values. No dashboard lists those uuids, so use a uuid
+filter only when the user supplies the uuid.
 
 ## Customer success
 
@@ -93,6 +102,60 @@ What none of them says:
 - in `portability_attack_by_attack_status` and `portability_attack_distribution`, the status is the
   current one.
 
+## The two listings
+
+These two answer about **one person's proposals**. They are the only tools that return personal
+data, and everything they return about a person is masked at the source.
+
+| Tool | Answers | Required argument |
+|---|---|---|
+| `proposals_list` | one page of that person's proposals: product, status, dates, amounts, rates, bank, benefit, and the people of the row (customer, seller, referrer, partner, sales manager, partner manager) | `document` — the person's cpf, 11 digits, with or without punctuation |
+| `proposal_detail` | one proposal, everything the list carries plus its instalments and its settled contracts | `proposal_uuid` — lowercase uuid |
+
+### The key is the only filter
+
+`proposals_list` takes the cpf and nothing else: **no date, status, partner, product or seller
+filter**. If the user asks for "this person's proposals from last month", the tool cannot filter
+that — read the page and say you filtered the dates yourself, or say it cannot be filtered at the
+source. Neither listing is searchable by proposal number.
+
+`proposal_detail` takes only the uuid. It is not searchable by cpf, by proposal number or by any
+date: get the uuid from `proposals_list` first.
+
+### Paging
+
+`proposals_list` returns one page per call, plus `startRow`, and the answer carries `nextStartRow`.
+To continue, send `start_row` with the `nextStartRow` of the previous answer. Three things follow:
+
+- **the page size is the server's and is not an argument** — you cannot ask for a bigger page;
+- **there is no total and no page count**: the end of the list is an **empty page**, so never state
+  how many proposals a person has unless you paged to the empty one, and say so when you did not;
+- **the order is by the proposal's uuid**, which is stable for paging and **is not chronological**.
+  The first page is not the most recent proposals. To answer "the latest", you have to page through.
+
+In `proposal_detail`, an instalment or settlement list above the cap comes back **cut**, and the cut
+path is named in `truncatedPaths`. Check that field before summing instalments.
+
+### What comes masked, and what is simply not there
+
+Masked for every person in the row — the customer and the network people alike: **name, cpf, phone
+and e-mail**. Of the address, only **city and state** come back.
+
+Not in the answer at all: **mother's name, identity document, disbursement account, pix key, benefit
+number**, and the signature and contact links. The last proposal event's free-text history is out
+too, because it is typed by an operator and no mask reaches a cpf inside a sentence.
+
+And the general rule the routes apply: **the answer carries only the fields the route declares**. A
+field the source starts returning does not reach you until the route declares it, so absence here is
+not evidence that iCred does not hold the field.
+
+### The cpf you send
+
+It travels in the request body and **is not recorded** in the call's technical record. The
+`coverage.narrowedBy` of the answer shows the document filter as a marker, not as the number. Do not
+repeat the cpf back in your prose, and do not put it in a summary or a file name: you were given it
+to make a call, not to publish it.
+
 ## Reading the question into a tool
 
 | The user asks about | Tool |
@@ -109,3 +172,5 @@ What none of them says:
 | attacks by status | `portability_attack_by_attack_status` |
 | which bank attacks reach, from which bank | `portability_attack_bank_flows` |
 | attacks by state, partner or proposal status | `portability_attack_distribution` |
+| one person's proposals, found by cpf | `proposals_list` |
+| one proposal in full, found by its uuid | `proposal_detail` |

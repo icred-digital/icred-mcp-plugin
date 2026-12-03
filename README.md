@@ -6,7 +6,7 @@ and both sides of credit portability — the requests other institutions make fo
 and the contracts iCred goes after.
 
 This plugin bundles the iCred connector with the skills that teach Claude to use it well. The
-connector alone gives Claude twelve tools; the skills give it the three habits that make the
+connector alone gives Claude fourteen tools; the skills give it the three habits that make the
 answers trustworthy: say which date a number was filtered by, report what an answer does not cover
 instead of reading absence as zero, and explain an access refusal instead of working around it.
 
@@ -39,7 +39,7 @@ a narrower one — a shorter period, or a filter — instead of a number that wa
 
 | Component | What it is |
 |---|---|
-| `icred` connector | the iCred MCP server at `https://mcp.icred.app/mcp`, twelve read-only tools |
+| `icred` connector | the iCred MCP server at `https://mcp.icred.app/mcp`, fourteen read-only tools: twelve dashboards and two proposal listings |
 | `icred-dashboards` skill | which tool answers which question, how to read the coverage an answer declares, and what to do with each refusal |
 | `icred-period-compare` skill | lining up two numbers before comparing, combining or dividing them |
 
@@ -49,9 +49,16 @@ The plugin itself stores nothing and runs nothing on your machine. Your question
 that come back are processed by your assistant's provider — for Claude, by Anthropic, under
 Anthropic's privacy policy.
 
-Calls go to `https://mcp.icred.app/mcp` with your own iCred account's token. The twelve tools
-return aggregated figures and labels such as bank trading name, partner name and manager name. None
-of them returns personal data of a borrower.
+Calls go to `https://mcp.icred.app/mcp` with your own iCred account's token. The twelve dashboard
+tools return aggregated figures and labels such as bank trading name, partner name and manager
+name, and no personal data of a borrower.
+
+The two proposal listings do return a person's data, and iCred masks it at the source before it
+leaves: name, cpf, phone and e-mail come masked, of the address only city and state come back, and
+mother's name, identity document, disbursement account, pix key and benefit number are not in the
+answer at all. A cpf you send to find someone travels in the request body and is not recorded in the
+call's technical record. The skills tell Claude to report a masked value as it came, never to try to
+complete one, and never to repeat the cpf back in its answer.
 
 iCred's privacy policy: <https://icred.digital/politica-de-privacidade>. Connector documentation,
 in Portuguese and English: <https://pub.icred.digital/mcp/documentation.html>.

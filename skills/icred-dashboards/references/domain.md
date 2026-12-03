@@ -134,6 +134,26 @@ declarations: `finished` and `settled` are the two statuses whose proposals the 
 `reproved` and `canceled` appear in the pending-rate definition of terminal status. Other proposal
 status labels can come back inside `portability_attack_distribution` — report those as they come.
 
+## Proposal status in a listing row
+
+A row from `proposals_list` or `proposal_detail` carries its status three ways: a **label**, a stable
+**name** and a **uuid**. Use the name as the identity of the state and report the label as it came —
+that is what keeps you right when a label is reworded.
+
+The catalogue of proposal states is much larger than the four words the dashboards name, and this
+file does not map it. Two rules cover the gap:
+
+- **Do not read an outcome into a state you cannot explain.** A name that reads like a queue, a
+  review or a wait is a proposal still in flight: it is not a refusal and not a loss. Say what the
+  state is called and that it is not concluded.
+- **A row has two statuses, and they are not the same thing.** The proposal's own status is where it
+  is now; the last event's status is where it was when that event was recorded, with the event's own
+  date beside it. Name which one you are quoting.
+
+The four words that the dashboards' own declarations already use: `finished` and `settled` are the
+two whose proposals the quality tools count; `reproved` and `canceled` appear in the pending-rate
+definition of a terminal status.
+
 ## Filter token vocabulary
 
 | Filter | Tokens | What it selects |
