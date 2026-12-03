@@ -16,5 +16,8 @@
     "analytics",
     "read-only",
     "portability"
-  ]
+  ],
+  "repository": "https://github.com/icred-digital/icred-mcp-plugin",
+  "documentationUrl": "https://pub.icred.digital/mcp/documentation.html",
+  "supportUrl": "mailto:suporte@icred.digital"
 }
