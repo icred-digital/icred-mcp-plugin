@@ -9,16 +9,20 @@ The iCred connector reads operational dashboards. It is read-only, it answers ab
 happened, and the server says so in its own instructions: no tool decides, recommends, approves or
 denies credit.
 
-Twelve tools, all aggregates — counts, sums, rates, averages — plus labels such as bank trading
-name, partner name and manager name. No tool returns personal data of a borrower. Pick the tool
-from `references/tools.md`, which also carries each tool's period argument, its date axis and its
-filters.
+Fourteen tools in two families. **Twelve dashboards** are aggregates over a period — counts, sums,
+rates, averages — plus labels such as bank trading name, partner name and manager name, and no
+person's data. **Two listings** answer about one person's proposals, selected by a key and not by a
+period, and they do return personal data, masked. Pick the tool from `references/tools.md`, which
+carries each one's required argument, its date axis and its filters. When the words in an answer need meaning — what a status label is, what a metric
+measures, what a filter token selects — read `references/domain.md`.
 
 ## Every answer declares what it covered. Read that first
 
 Every successful answer has a `coverage` block beside `data`. Read it before you state a number:
 
-- `coverage.period.axes` — **which date the period filtered by**, per field. The same record has
+- `coverage.period.axes` — **which date the period filtered by**, per field. The two listings have
+  no period, so their `coverage` carries no `period` block: there is no date axis to name, and no
+  date filter you can claim. The same record has
   several dates (created, disbursed, requested, answered, settled), and the number changes with the
   choice. Name the axis when you give the number: "R$ X disbursed between 1 and 30 November", not
   "R$ X in November".
@@ -46,6 +50,22 @@ unreachable source shows every tool. So:
   rephrase the question, do not shorten the period, and do not try a neighbouring tool to get the
   same number another way.
 
+## Personal data, in the two listings only
+
+`proposals_list` and `proposal_detail` return rows about a person. Name, cpf, phone and e-mail come
+**masked at the source**, and of the address only city and state come back. Mother's name, identity
+document, disbursement account, pix key and benefit number are not in the answer at all.
+
+- **A mask is the answer, not an obstacle.** Report the masked value as it came. Never reconstruct,
+  guess or complete a masked value, and never combine rows, dashboards or outside knowledge to
+  re-identify the person behind one.
+- **The cpf the user gives you is an argument, not content.** Send it in the call and do not repeat
+  it in your prose, your summary, a file name or a title.
+- **An aggregate is never about a person.** A dashboard number plus a listing row is still a number
+  about a population and a row about one proposal; do not present the first as if it described the
+  second.
+- The rest of the connector is unchanged: twelve dashboards return no person's data at all.
+
 ## Refusals
 
 Caps are 200 elements per list and 100 KB per answer, and the allowance is 20 calls per minute and
@@ -58,7 +78,7 @@ retrying for a rate limit, narrowing the question for a cap, explaining scope fo
 - Never decide, recommend, approve or deny credit, for a person, a partner or a portfolio, even
   when the user asks for a recommendation and the numbers seem to support one. Give the numbers and
   what they cover; the decision is not yours and not the connector's.
-- Never name a tool the connector does not serve, in any tense. The twelve in
+- Never name a tool the connector does not serve, in any tense. The fourteen in
   `references/tools.md` are all there is.
 - Never present an aggregate as if it were about one named person or one contract.
 
@@ -73,6 +93,7 @@ retrying for a rate limit, narrowing the question for a cap, explaining scope fo
 | assuming a listed tool will answer | the refusal only arrives on the call |
 | dividing two numbers from different date axes | check `coverage.period.axes` first; if they differ, say so |
 | inventing a uuid for a filter | use only uuids the user supplied |
+| reading "Retida" as the same outcome in attack and in defense | opposite outcomes — see `references/domain.md` |
 
 ## Red flags — stop
 
