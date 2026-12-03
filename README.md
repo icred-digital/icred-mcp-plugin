@@ -1,4 +1,4 @@
-# iCred Dashboards
+# iCred
 
 Read iCred's operational dashboards in a conversation with Claude: production and average ticket
 by product, network and seller quality, approval and pending times, user and assignment movements,
