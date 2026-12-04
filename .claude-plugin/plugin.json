@@ -1,7 +1,7 @@
 {
   "name": "icred-mcp",
   "displayName": "iCred",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read iCred's operational dashboards in a conversation: production, network quality, customer success and credit portability, plus a person's proposals by cpf. Bundles the read-only iCred connector with skills that teach Claude to declare which date a number was filtered by, to read a status label for what it means, to respect the per-account access scope and the masking of personal data, and to never turn a reading into a credit decision.",
   "author": {
     "name": "iCred Solucoes Financeiras Ltda",

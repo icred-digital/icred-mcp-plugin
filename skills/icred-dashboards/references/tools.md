@@ -105,7 +105,7 @@ What none of them says:
 ## The two listings
 
 These two answer about **one person's proposals**. They are the only tools that return personal
-data, and everything they return about a person is masked at the source.
+data, and what they return about a person is reduced at the source — reduced, not removed.
 
 | Tool | Answers | Required argument |
 |---|---|---|
@@ -129,17 +129,22 @@ To continue, send `start_row` with the `nextStartRow` of the previous answer. Th
 
 - **the page size is the server's and is not an argument** — you cannot ask for a bigger page;
 - **there is no total and no page count**: the end of the list is an **empty page**, so never state
-  how many proposals a person has unless you paged to the empty one, and say so when you did not;
+  how many proposals a person has unless you paged to the empty one, and say so when you did not.
+  A **first** page that is empty is a different fact: the reach is decided proposal by proposal, so
+  it means no proposals of that person are within this account's reach, and says nothing about
+  whether the person exists or is a customer;
 - **the order is by the proposal's uuid**, which is stable for paging and **is not chronological**.
   The first page is not the most recent proposals. To answer "the latest", you have to page through.
 
 In `proposal_detail`, an instalment or settlement list above the cap comes back **cut**, and the cut
 path is named in `truncatedPaths`. Check that field before summing instalments.
 
-### What comes masked, and what is simply not there
+### What comes reduced, and what is simply not there
 
-Masked for every person in the row — the customer and the network people alike: **name, cpf, phone
-and e-mail**. Of the address, only **city and state** come back.
+Reduced for every person in the row — the customer and the network people alike. The first name
+arrives **whole**; of the cpf, the first three and last two digits; of the phone, the area code and
+last two digits; of the e-mail, the first letter and the domain; of the date of birth, the year. Of
+the address, only **city and state** come back. Do not describe any of these as hidden.
 
 Not in the answer at all: **mother's name, identity document, disbursement account, pix key, benefit
 number**, and the signature and contact links. The last proposal event's free-text history is out
