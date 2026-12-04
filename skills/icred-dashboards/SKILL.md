@@ -52,18 +52,40 @@ unreachable source shows every tool. So:
 
 ## Personal data, in the two listings only
 
-`proposals_list` and `proposal_detail` return rows about a person. Name, cpf, phone and e-mail come
-**masked at the source**, and of the address only city and state come back. Mother's name, identity
-document, disbursement account, pix key and benefit number are not in the answer at all.
+`proposals_list` and `proposal_detail` return rows about a person. Personal fields arrive
+**reduced at the source**, before they leave iCred's systems — reduced, not removed, so say what
+you actually got and never call a field hidden when part of it is there:
 
-- **A mask is the answer, not an obstacle.** Report the masked value as it came. Never reconstruct,
-  guess or complete a masked value, and never combine rows, dashboards or outside knowledge to
-  re-identify the person behind one.
+| field | what arrives |
+|---|---|
+| name | the first name, whole; the rest masked |
+| cpf | the first three and the last two digits |
+| phone | the area code and the last two digits |
+| e-mail | the first letter and the domain |
+| date of birth | the year |
+| address | city and state |
+
+Mother's name, identity document, disbursement account, pix key and benefit number are not in the
+answer at all.
+
+- **A reduced value is the answer, not an obstacle.** Report it as it came. Never reconstruct,
+  guess or complete it, and never combine rows, dashboards or outside knowledge to re-identify the
+  person behind one.
 - **The cpf the user gives you is an argument, not content.** Send it in the call and do not repeat
   it in your prose, your summary, a file name or a title.
 - **An aggregate is never about a person.** A dashboard number plus a listing row is still a number
   about a population and a row about one proposal; do not present the first as if it described the
   second.
+- **An empty answer is about proposals, not about the person.** The reach is decided proposal by
+  proposal, so an empty page means no proposals of that person are within this account's reach — it
+  does **not** mean the person has no proposals, is not a customer, or is not in iCred's records.
+  Say "no proposals of this person within your account's reach" and stop. Never tell the user that
+  someone is not their client, is not an iCred customer, or does not exist: the connector never
+  answered any of those questions.
+- **Check that the rows answer the cpf you sent.** On some account profiles the listing answers
+  about the account's own holder whatever cpf was sent. Compare the row's three-plus-two cpf digits
+  against the ones you sent: if they differ, say the answer is not about the person asked for, and
+  stop. Do not present those rows as that person's.
 - The rest of the connector is unchanged: twelve dashboards return no person's data at all.
 
 ## Refusals
@@ -93,6 +115,9 @@ retrying for a rate limit, narrowing the question for a cap, explaining scope fo
 | assuming a listed tool will answer | the refusal only arrives on the call |
 | dividing two numbers from different date axes | check `coverage.period.axes` first; if they differ, say so |
 | inventing a uuid for a filter | use only uuids the user supplied |
+| "this person is not your client" after an empty page | "no proposals of this person within your account's reach" |
+| calling the name hidden | the first name arrives whole; say what came |
+| reporting rows whose cpf digits differ from the ones sent | say the answer is not about the person asked for |
 | reading "Retida" as the same outcome in attack and in defense | opposite outcomes — see `references/domain.md` |
 
 ## Red flags — stop

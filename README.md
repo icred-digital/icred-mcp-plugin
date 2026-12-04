@@ -53,11 +53,13 @@ Calls go to `https://mcp.icred.app/mcp` with your own iCred account's token. The
 tools return aggregated figures and labels such as bank trading name, partner name and manager
 name, and no personal data of a borrower.
 
-The two proposal listings do return a person's data, and iCred masks it at the source before it
-leaves: name, cpf, phone and e-mail come masked, of the address only city and state come back, and
-mother's name, identity document, disbursement account, pix key and benefit number are not in the
-answer at all. A cpf you send to find someone travels in the request body and is not recorded in the
-call's technical record. The skills tell Claude to report a masked value as it came, never to try to
+The two proposal listings do return a person's data, and iCred reduces it at the source before it
+leaves: of the name, the first name arrives whole and the rest masked; of the cpf, the first three
+and the last two digits; of the phone, the area code and the last two digits; of the e-mail, the
+first letter and the domain; of the date of birth, the year; of the address, city and state. Mother's
+name, identity document, disbursement account, pix key and benefit number are not in the answer at
+all. A cpf you send to find someone travels in the request body and is not recorded in the call's
+technical record. The skills tell Claude to report a reduced value as it came, never to try to
 complete one, and never to repeat the cpf back in its answer.
 
 iCred's privacy policy: <https://icred.digital/politica-de-privacidade>. Connector documentation,
