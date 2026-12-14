@@ -12,7 +12,7 @@ denies credit.
 Fourteen tools in two families. **Twelve dashboards** are aggregates over a period — counts, sums,
 rates, averages — plus labels such as bank trading name, partner name and manager name, and no
 person's data. **Two listings** answer about one person's proposals, selected by a key and not by a
-period, and they do return personal data, masked. Pick the tool from `references/tools.md`, which
+period, and they do return personal data, reduced but not removed. Pick the tool from `references/tools.md`, which
 carries each one's required argument, its date axis and its filters. When the words in an answer need meaning — what a status label is, what a metric
 measures, what a filter token selects — read `references/domain.md`.
 
