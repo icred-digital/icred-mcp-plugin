@@ -5,8 +5,8 @@ These fourteen are everything the connector serves, in two families that behave 
 - **twelve dashboards** — aggregates over a period: counts, sums, rates, averages, plus labels such
   as bank trading name, partner name and manager name. No person's data in them.
 - **two listings** — rows about **one person's proposals**, selected by a key instead of a period.
-  They carry personal data, masked. The rules for those are in their own section below, and the
-  masking rule in `SKILL.md` applies to every answer they give.
+  They carry personal data, reduced but not removed. The rules for those are in their own section
+  below, and the reduction rule in `SKILL.md` applies to every answer they give.
 
 If a question needs a tool that is not here, say so instead of improvising with a tool that answers
 something else.
