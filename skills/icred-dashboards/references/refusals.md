@@ -1,10 +1,9 @@
 # Reading a refusal
 
 A refused call comes back as an error object, never as a partial number. The object always carries
-`error.code`, and carries `error.sourceErrorCode`, `error.retryAfterSeconds` and `error.remedy` when
-they apply: a rate limit arrives as `error.code` `RATE_LIMITED` with `error.retryAfterSeconds` 23,
-and a source refusal arrives as `error.code` `SOURCE_REFUSED` with `error.sourceErrorCode`
-`IBA__DASHBOARD_SCOPE_NOT_CONFIGURED` and `error.remedy`
+`code`, and carries `sourceErrorCode`, `retryAfterSeconds` and `remedy` when they apply: a rate
+limit arrives as `code` `RATE_LIMITED` with `retryAfterSeconds` 23, and a source refusal arrives as
+`code` `SOURCE_REFUSED` with `sourceErrorCode` `IBA__DASHBOARD_SCOPE_NOT_CONFIGURED` and `remedy`
 `CORRECT_THE_REQUEST_AGAINST_THE_SOURCE_CONTRACT`.
 
 `code` is the connector's own refusal. `sourceErrorCode`, when present, is the key the data source
