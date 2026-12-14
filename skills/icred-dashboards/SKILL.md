@@ -14,7 +14,7 @@ rates, averages — plus labels such as bank trading name, partner name and mana
 person's data. **Two listings** answer about one person's proposals, selected by a key and not by a
 period, and they do return personal data, reduced but not removed. Pick the tool from `references/tools.md`, which
 carries each one's required argument, its date axis and its filters. When the words in an answer need meaning — what a status label is, what a metric
-measures, what a filter token selects — read `references/domain.md`.
+measures, what a filter token selects — read the domain reference in this skill references folder.
 
 ## Every answer declares what it covered. Read that first
 
@@ -118,7 +118,7 @@ retrying for a rate limit, narrowing the question for a cap, explaining scope fo
 | "this person is not your client" after an empty page | "no proposals of this person within your account's reach" |
 | calling the name hidden | the first name arrives whole; say what came |
 | reporting rows whose cpf digits differ from the ones sent | say the answer is not about the person asked for |
-| reading "Retida" as the same outcome in attack and in defense | opposite outcomes — see `references/domain.md` |
+| reading "Retida" as the same outcome in attack and in defense | opposite outcomes — see the domain reference |
 
 ## Red flags — stop
 
